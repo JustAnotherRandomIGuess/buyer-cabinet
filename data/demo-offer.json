@@ -1,0 +1,9 @@
+{
+  "note": "Демо-данные. В материалах задания у позиции 10 нет предложения, цены и срока.",
+  "itemId": 10,
+  "supplierName": "Тройник ПВХ для наружной канализации DN160/110, 45°",
+  "supplierSku": "DEMO-010",
+  "unitPriceKopecks": 215000,
+  "shippingEta": "5-7 рабочих дней после оплаты",
+  "invoice": { "number": "DEMO-853933/2", "filename": "invoice-demo-2.pdf" }
+}
