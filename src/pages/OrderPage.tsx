@@ -26,13 +26,13 @@ export function OrderPage({ snapshot, send }: PageProps) {
 
   return (
     <>
-      <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-14">
+      <div className="grid gap-5 lg:grid-cols-[1fr_20rem] lg:gap-14">
         <div>
           <h1 className="text-lg text-muted">Заявка № {order.number}</h1>
           <div aria-live="polite">
             <p className="mt-1 text-2xl leading-tight font-semibold text-balance sm:text-[2rem]">{status.title}</p>
             <p className="mt-3 max-w-2xl wrap-anywhere">{status.text}</p>
-            <dl className="mt-5 grid max-w-2xl gap-x-4 gap-y-2 sm:grid-cols-[9rem_1fr]">
+            <dl className="mt-5 grid max-w-2xl gap-x-4 sm:grid-cols-[9rem_1fr] sm:gap-y-2">
               <dt className="text-muted">Что от вас</dt>
               <dd className="font-medium">{status.action}</dd>
               {status.next && (
@@ -43,7 +43,7 @@ export function OrderPage({ snapshot, send }: PageProps) {
               )}
             </dl>
           </div>
-          <div className="mt-6">
+          <div className="mt-5">
             <BuyerActions state={state} invoice={invoice} send={send} />
           </div>
         </div>

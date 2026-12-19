@@ -67,7 +67,7 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
         .join(', ');
       return {
         title: `Подобрали ${totals.priced} из ${totals.count} позиций`,
-        text: `Ещё ищем: ${missing}. Цены на остальные товары уже есть в списке ниже.`,
+        text: `Ещё ищем: ${missing}. Остальные цены готовы.`,
         action: 'Можно подождать или продолжить без этой позиции. Платить пока не нужно.',
         next: 'Попросим вас проверить предложение целиком.',
       };
