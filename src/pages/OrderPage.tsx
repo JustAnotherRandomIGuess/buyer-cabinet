@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { formatMoney, positions } from '../domain/format.ts';
 import { buildLines, calcTotals, currentInvoice, type Invoice, type Totals } from '../domain/pricing.ts';
-import { buildSteps, describeStatus, PAYMENT_LABEL, paymentTone, STAGE_LABEL } from '../domain/statusView.ts';
+import { buildSteps, describeStatus, PAYMENT_LABEL, paymentTone, STAGE_LABEL, stageTone } from '../domain/statusView.ts';
 import type { OrderState } from '../domain/types.ts';
 import { BuyerActions } from '../ui/BuyerActions.tsx';
 import { DownloadInvoice } from '../ui/DownloadInvoice.tsx';
@@ -47,11 +47,11 @@ export function OrderPage({ snapshot, send }: PageProps) {
             <BuyerActions state={state} invoice={invoice} send={send} />
           </div>
         </div>
-        <Summary state={state} totals={totals} invoice={invoice} tone={status.tone} />
+        <Summary state={state} totals={totals} invoice={invoice} />
       </div>
 
       <section aria-label="Этапы обработки заявки" className="mt-8 lg:mt-10">
-        <Steps steps={buildSteps(state, events, createdAt)} />
+        <Steps steps={buildSteps(state, events, createdAt)} cancelled={state.stage === 'cancelled'} />
       </section>
 
       <div className="mt-10">
@@ -70,10 +70,9 @@ interface SummaryProps {
   state: OrderState;
   totals: Totals;
   invoice: Invoice | null;
-  tone: ReturnType<typeof describeStatus>['tone'];
 }
 
-function Summary({ state, totals, invoice, tone }: SummaryProps) {
+function Summary({ state, totals, invoice }: SummaryProps) {
   const open = state.stage !== 'cancelled';
   return (
     <aside aria-label="Сумма и оплата" className="border-y border-line py-4 lg:border-y-0 lg:border-l lg:py-0 lg:pl-8">
@@ -90,10 +89,10 @@ function Summary({ state, totals, invoice, tone }: SummaryProps) {
           </p>
         </>
       )}
-      <dl className="mt-4 grid grid-cols-[6.5rem_1fr] items-baseline gap-y-2">
+      <dl className="mt-4 grid grid-cols-[7rem_1fr] items-baseline gap-y-2">
         <dt className="text-muted">Обработка</dt>
         <dd>
-          <StatusBadge tone={tone}>{STAGE_LABEL[state.stage]}</StatusBadge>
+          <StatusBadge tone={stageTone(state.stage)}>{STAGE_LABEL[state.stage]}</StatusBadge>
         </dd>
         <dt className="text-muted">Оплата</dt>
         <dd>

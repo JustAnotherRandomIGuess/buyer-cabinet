@@ -91,7 +91,11 @@ export function ItemsTable({ lines, totals, stage }: Props) {
                 </td>
               )}
               <td className="py-2.5 pr-3 pl-3 text-sm">
-                {line.shippingEta ?? <span className="text-muted">Срок неизвестен</span>}
+                {line.shippingEta ?? (
+                  <span className="text-muted">
+                    {line.status === 'excluded' ? 'Не отгружается' : 'Срок неизвестен'}
+                  </span>
+                )}
               </td>
             </tr>
           ))}

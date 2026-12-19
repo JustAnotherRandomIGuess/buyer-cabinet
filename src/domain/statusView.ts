@@ -22,11 +22,17 @@ export type Tone = 'action' | 'progress' | 'done' | 'stopped';
 
 export function paymentTone(state: OrderState): Tone {
   if (state.payment === 'paid') return 'done';
-  return state.paymentRejected ? 'stopped' : 'progress';
+  if (state.paymentRejected) return 'stopped';
+  return state.stage === 'confirmed' && state.payment === 'unpaid' ? 'action' : 'progress';
+}
+
+export function stageTone(stage: Stage): Tone {
+  if (stage === 'completed') return 'done';
+  if (stage === 'cancelled') return 'stopped';
+  return stage === 'review' || stage === 'shipped' ? 'action' : 'progress';
 }
 
 export interface StatusView {
-  tone: Tone;
   title: string;
   text: string;
   /** Что нужно от покупателя сейчас. */
@@ -41,7 +47,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
   switch (state.stage) {
     case 'received':
       return {
-        tone: 'progress',
         title: 'Заявка принята, скоро начнём подбор',
         text: 'Продавец проверит ваш список и подберёт товары у поставщиков.',
         action: NOTHING,
@@ -50,7 +55,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
     case 'matching': {
       if (state.openComment !== null) {
         return {
-          tone: 'progress',
           title: 'Продавец уточняет предложение',
           text: `Ваше замечание: «${state.openComment}»`,
           action: NOTHING,
@@ -62,7 +66,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
         .map((line) => `${line.clientName} (${line.quantity} ${line.unit})`)
         .join(', ');
       return {
-        tone: 'progress',
         title: `Подобрали ${totals.priced} из ${totals.count} позиций`,
         text: `Ещё ищем: ${missing}. Цены на остальные товары уже есть в списке ниже.`,
         action: 'Можно подождать или продолжить без этой позиции. Платить пока не нужно.',
@@ -71,7 +74,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
     }
     case 'review':
       return {
-        tone: 'action',
         title: 'Проверьте предложение',
         text:
           state.pendingItem === 'excluded'
@@ -83,7 +85,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
     case 'confirmed':
       if (state.payment === 'paid') {
         return {
-          tone: 'progress',
           title: 'Оплата получена, готовим отгрузку',
           text: 'Срок отгрузки у товаров разный, он указан у каждой позиции ниже.',
           action: NOTHING,
@@ -92,7 +93,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
       }
       if (state.payment === 'reported') {
         return {
-          tone: 'progress',
           title: 'Проверяем поступление оплаты',
           text: `Вы отметили оплату счёта на ${sum}. Продавец сверяет платёж.`,
           action: NOTHING,
@@ -100,7 +100,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
         };
       }
       return {
-        tone: 'action',
         title: state.paymentRejected ? 'Платёж не найден' : `Оплатите счёт на ${sum}`,
         text: state.paymentRejected
           ? `Продавец не увидел оплату счёта на ${sum}. Проверьте сумму и номер счёта в платёжке.`
@@ -112,7 +111,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
       };
     case 'shipped':
       return {
-        tone: 'action',
         title: 'Заказ отгружен',
         text: 'При получении сверьте товары и количество со списком ниже.',
         action: 'Подтвердите получение, когда заказ будет у вас.',
@@ -120,7 +118,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
       };
     case 'completed':
       return {
-        tone: 'done',
         title: 'Заказ получен, заявка закрыта',
         text: 'Состав заказа и счёт остаются в кабинете.',
         action: 'Всё готово, действий не требуется.',
@@ -128,7 +125,6 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
       };
     case 'cancelled':
       return {
-        tone: 'stopped',
         title: 'Заявка отменена',
         text: 'Оплачивать счёт не нужно. Список товаров сохранён ниже.',
         action: 'Действий не требуется.',

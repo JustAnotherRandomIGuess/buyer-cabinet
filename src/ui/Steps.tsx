@@ -2,9 +2,7 @@ import { Check } from 'lucide-react';
 import { formatDate } from '../domain/format.ts';
 import type { Step } from '../domain/statusView.ts';
 
-const STATE_TEXT = { done: 'пройдено', current: 'сейчас', upcoming: 'впереди' };
-
-export function Steps({ steps }: { steps: Step[] }) {
+export function Steps({ steps, cancelled }: { steps: Step[]; cancelled: boolean }) {
   return (
     <ol className="grid gap-x-3 lg:grid-cols-6">
       {steps.map((step) => {
@@ -24,11 +22,11 @@ export function Steps({ steps }: { steps: Step[] }) {
             >
               {step.label}
               {step.state === 'done' && <Check aria-hidden size={16} className="text-accent" />}
-              <span className="sr-only">, {STATE_TEXT[step.state]}</span>
+              {step.state === 'done' && <span className="sr-only">, пройдено</span>}
             </span>
             <span className="text-sm text-muted">
               {step.state === 'current' && 'сейчас, '}
-              {step.at ? `${formatDate(step.at)}${step.demoDate ? ' (демо)' : ''}` : 'впереди'}
+              {step.at ? `${formatDate(step.at)}${step.demoDate ? ' (демо)' : ''}` : cancelled ? 'не начат' : 'впереди'}
             </span>
           </li>
         );
