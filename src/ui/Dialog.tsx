@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Button } from './Button.tsx';
 
 interface Props {
@@ -14,7 +14,8 @@ interface Props {
 export function Dialog({ title, confirmLabel, closeLabel, onConfirm, onClose, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  // Именно layout-эффект: закрыть диалог нужно до удаления из DOM, иначе фокус не вернётся на кнопку.
+  useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
     return () => dialog?.close();
