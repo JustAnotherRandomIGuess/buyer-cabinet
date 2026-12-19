@@ -14,7 +14,10 @@ export function App() {
   const { pathname } = useLocation();
   const { snapshot, loadFailed } = store;
 
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    // Скобки нужны: в новых браузерах scrollTo возвращает Promise, а React ждёт функцию очистки.
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const screen = (Page: typeof OrderPage) => {
     if (loadFailed) return <LoadError onRetry={() => void store.reload()} />;
