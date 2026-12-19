@@ -48,8 +48,8 @@ export function ItemsTable({ lines, totals, stage }: Props) {
         Товары
       </h2>
       <p className="mt-1 mb-4 max-w-3xl text-sm text-muted">
-        Слева товар из вашей заявки, рядом предложение поставщика. Ду и DN обозначают одно и то же:
-        условный диаметр.
+        Для каждой позиции показан товар из вашей заявки и предложение поставщика. Ду и DN
+        обозначают одно и то же: условный диаметр.
       </p>
 
       <table className="hidden w-full border-y border-line bg-white text-left lg:table">
@@ -134,7 +134,7 @@ export function ItemsTable({ lines, totals, stage }: Props) {
               : 'НДС в учебном счёте отдельно не начисляется.'}
           </p>
           <p className="ml-auto text-lg">
-            {totals.pending > 0 ? 'Итог по оценённым: ' : 'Итого: '}
+            {totals.pending > 0 && stage !== 'cancelled' ? 'Итог по оценённым: ' : 'Итого: '}
             <strong className="font-semibold whitespace-nowrap">{formatMoney(totals.total)}</strong>
           </p>
         </div>

@@ -84,7 +84,7 @@ function Summary({ state, totals, invoice, tone }: SummaryProps) {
         <>
           <p className="text-3xl font-semibold whitespace-nowrap">{formatMoney(totals.total)}</p>
           <p className="text-sm text-muted">
-            {totals.pending > 0
+            {totals.pending > 0 && open
               ? `За ${totals.priced} из ${totals.count} позиций, итог может измениться`
               : `За ${positions(totals.priced)}`}
           </p>
@@ -103,9 +103,9 @@ function Summary({ state, totals, invoice, tone }: SummaryProps) {
         </dd>
         {invoice && state.payment === 'unpaid' && (
           <>
-            <dt className="text-muted">Оплатить до</dt>
+            <dt className="text-muted">Срок оплаты</dt>
             <dd>
-              {state.stage === 'confirmed' ? 'В счёте срок не указан' : 'Пока платить не нужно'}
+              {state.stage === 'confirmed' ? 'В счёте не указан' : 'Платить пока рано'}
             </dd>
           </>
         )}

@@ -64,7 +64,7 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
       return {
         tone: 'progress',
         title: `Подобрали ${totals.priced} из ${totals.count} позиций`,
-        text: `Ещё ищем: ${missing}. Цены на остальные товары уже в таблице.`,
+        text: `Ещё ищем: ${missing}. Цены на остальные товары уже есть в списке ниже.`,
         action: 'Можно подождать или продолжить без этой позиции. Платить пока не нужно.',
         next: 'Попросим вас проверить предложение целиком.',
       };
@@ -85,7 +85,7 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
         return {
           tone: 'progress',
           title: 'Оплата получена, готовим отгрузку',
-          text: 'Срок отгрузки у товаров разный, он указан в каждой строке таблицы.',
+          text: 'Срок отгрузки у товаров разный, он указан у каждой позиции ниже.',
           action: NOTHING,
           next: 'Когда заказ отгрузят, статус изменится.',
         };
@@ -114,7 +114,7 @@ export function describeStatus(state: OrderState, lines: OrderLine[], totals: To
       return {
         tone: 'action',
         title: 'Заказ отгружен',
-        text: 'При получении сверьте товары и количество с таблицей ниже.',
+        text: 'При получении сверьте товары и количество со списком ниже.',
         action: 'Подтвердите получение, когда заказ будет у вас.',
         next: 'Заявка закроется.',
       };
