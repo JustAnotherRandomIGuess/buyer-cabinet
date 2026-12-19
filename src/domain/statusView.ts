@@ -20,6 +20,11 @@ export const PAYMENT_LABEL: Record<Payment, string> = {
 
 export type Tone = 'action' | 'progress' | 'done' | 'stopped';
 
+export function paymentTone(state: OrderState): Tone {
+  if (state.payment === 'paid') return 'done';
+  return state.paymentRejected ? 'stopped' : 'progress';
+}
+
 export interface StatusView {
   tone: Tone;
   title: string;
